@@ -444,7 +444,7 @@ function login(m){
  <div class="err" id="e">${m||''}</div><button id="lb" onclick="doLogin()">Masuk</button></div><div class="cr">Hak Cipta &copy; I Wayan Abriana Karya, S.Pd</div></div></div>`}
 async function doLogin(){const u=$('#u').value.trim().toLowerCase(),p=$('#p').value;if(!u||!p)return $('#e').textContent='NIS dan password wajib diisi.';
  $('#lb').disabled=true;$('#e').textContent='Memeriksa...';
- if(u==='admin'){const{error}=await sb.auth.signInWithPassword({email:u+DOM,password:p});if(error){login('Password admin salah.');return}me={role:'admin',name:'Admin'};return admin()}
+ if(u==='admin'){const{error}=await sb.auth.signInWithPassword({email:u+DOM,password:p});if(error){login('Password admin salah. [Detail: '+(error.message||'')+' | '+(error.status||'')+' | proyek: '+SB_URL.split('//')[1].split('.')[0]+']');return}me={role:'admin',name:'Admin'};return admin()}
  const{data,error}=await sb.rpc('siswa_login',{p_nis:u,p_pw:p});if(error){login(error.message);return}
  me={role:'siswa',lt:data.lt,name:data.nama,kelas:data.kelas};home()}
 async function route(){if(/^#live/i.test(location.hash))return liveView(+location.hash.slice(5)||0);if(/^#(ekstra|kokurikuler)/i.test(location.hash))return pjView(/^#ekstra/i.test(location.hash)?'ekstra':'koku');const{data:{session}}=await sb.auth.getSession();if(session){me={role:'admin',name:'Admin'};return admin()}login()}
